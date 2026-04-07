@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeremiah Barker | Software Engineering CV</title>
+  <style>
+    :root {
+      --bg: #f5efe4;
+      --paper: #fffdf8;
+      --ink: #192126;
+      --muted: #55616a;
+      --accent: #0f766e;
+      --accent-soft: #d7efe7;
+      --warm: #f59e0b;
+      --line: rgba(25, 33, 38, 0.12);
+      --shadow: 0 22px 60px rgba(25, 33, 38, 0.12);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(245, 158, 11, 0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(15, 118, 110, 0.18), transparent 30%),
+        linear-gradient(180deg, #f8f4eb 0%, #efe6d7 100%);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(1100px, calc(100% - 2rem));
+      margin: 2rem auto 3rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .hero,
+    .panel {
+      background: rgba(255, 253, 248, 0.94);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 1.5rem;
+      padding: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    h1 {
+      margin-top: 1rem;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 60ch;
+    }
+
+    .hero-actions,
+    .contact-list,
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+    }
+
+    .chip,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .profile-card {
+      position: relative;
+      padding: 1.5rem;
+      border-radius: calc(var(--radius) - 8px);
+      background:
+        linear-gradient(160deg, rgba(15, 118, 110, 0.12), rgba(245, 158, 11, 0.14));
+      border: 1px solid rgba(15, 118, 110, 0.15);
+      text-align: center;
+    }
+
+    .profile-card img {
+      width: min(220px, 100%);
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 28px;
+      border: 5px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 16px 34px rgba(25, 33, 38, 0.18);
+    }
+
+    .profile-card p {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .panel {
+      padding: 1.5rem;
+    }
+
+    .panel h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .panel p {
+      margin: 0.8rem 0 0;
+      color: var(--muted);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .timeline-item {
+      padding: 1rem 1rem 1rem 1.1rem;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 18px 18px 0;
+      background: rgba(15, 118, 110, 0.05);
+    }
+
+    .timeline-item span {
+      display: inline-block;
+      margin-top: 0.35rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .skill-list {
+      margin-top: 0;
+    }
+
+    .skill-list li {
+      list-style: none;
+      padding: 0.7rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(245, 158, 11, 0.18);
+      font-weight: 600;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Software Engineering CV</p>
+          <h1>Jeremiah Barker</h1>
+          <p class="lead">
+            Aspiring software developer building practical web applications with
+            Python, Django, HTML, CSS, and GitHub.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="mailto:jnbarker28@gmail.com">Email Me</a>
+            <a class="button" href="https://github.com/Jeromehub24" target="_blank" rel="noreferrer">
+              GitHub Profile
+            </a>
+          </div>
+          <div class="contact-list">
+            <span class="chip">Email: jnbarker28@gmail.com</span>
+            <span class="chip">Phone: Available on request</span>
+            <span class="chip">Location: United States</span>
+            <span class="chip">LinkedIn: Profile in progress</span>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <img
+            src="https://avatars.githubusercontent.com/u/209670765?v=4"
+            alt="GitHub profile image for Jeremiah Barker"
+          >
+          <p>
+            Focused on building reliable projects, sharpening deployment skills,
+            and growing into a strong full-stack software engineer.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>About Me</h2>
+        <p>
+          I am Jeremiah Barker, a software engineering learner who enjoys building
+          practical applications that solve real problems and feel good to use.
+          My recent work has included Django-based projects such as a news
+          platform, an eCommerce application, and a Sticky Notes app with user
+          workflows, permissions, and testing.
+        </p>
+        <p>
+          I am especially interested in backend logic, clean application
+          structure, and turning requirements into working features. I enjoy the
+          process of improving code, learning from feedback, and building projects
+          that become more polished with each iteration.
+        </p>
+        <p>
+          My goal is to grow into a professional developer who can contribute to
+          strong teams, ship dependable products, and continue expanding my skills
+          across web development, deployment, and software design.
+        </p>
+      </article>
+
+      <article class="panel">
+        <h2>Skills &amp; Competencies</h2>
+        <ul class="skill-list">
+          <li>Python</li>
+          <li>Django</li>
+          <li>HTML5 &amp; Semantic Markup</li>
+          <li>CSS3 &amp; Responsive Design</li>
+          <li>JavaScript Basics</li>
+          <li>Git &amp; GitHub</li>
+          <li>SQLite &amp; MariaDB setup</li>
+          <li>Testing and Debugging</li>
+          <li>Role-based Permissions</li>
+          <li>Documentation and Maintenance</li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h2>Education</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>Introduction to Software Engineering</h3>
+            <span>HyperionDev Bootcamp | 2025 - 2026</span>
+            <p>
+              Completed coursework in Python, databases, web development,
+              deployment workflows, and Django application development through
+              project-based learning.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>Work Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>Project-Based Software Development</h3>
+            <span>Independent Portfolio Work | 2025 - Present</span>
+            <p>
+              Built and refined web applications featuring authentication,
+              content management, product flows, newsletters, permissions, tests,
+              and deployment preparation using Django and GitHub.
+            </p>
+          </div>
+          <div class="timeline-item">
+            <h3>Continuous Skills Development</h3>
+            <span>Personal Learning &amp; Practice</span>
+            <p>
+              Strengthened problem-solving by reviewing feedback, fixing bugs,
+              improving test coverage, and iterating on documentation and code
+              quality across multiple software engineering tasks.
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <p class="footer-note">
+      Built as a GitHub Pages-ready online CV for coursework submission.
+    </p>
+  </main>
+</body>
+</html>
